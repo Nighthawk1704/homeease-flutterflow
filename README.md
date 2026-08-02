@@ -1,7 +1,6 @@
 # HomeEase
 
-A functional, multi-page prototype for **HomeEase**, an on-demand home-services app.
-Built as a FlutterFlow candidate assignment — the code here mirrors FlutterFlow's
+A functional, multi-page prototype for **HomeEase**, an on-demand home-services app. The code here mirrors FlutterFlow's
 exported-code conventions so it maps one-to-one onto the visual editor.
 
 **Live demo:** https://nighthawk1704.github.io/homeease-flutterflow/ · **Approach:**
