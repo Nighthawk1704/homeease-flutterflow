@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 /// How a service is priced — per completed job, or per hour.
 ///
@@ -36,6 +37,18 @@ class ServiceItem {
   final int price;
   final PriceUnit unit;
   final IconData icon;
+
+  static final NumberFormat _inr = NumberFormat.currency(
+    locale: 'en_IN',
+    symbol: 'INR ',
+    decimalDigits: 0,
+  );
+
+  /// Just the amount, e.g. `INR 100`.
+  String get priceAmount => _inr.format(price).trim();
+
+  /// The full catalog label, e.g. `INR 100 / service`.
+  String get formattedPrice => '$priceAmount / ${unit.label}';
 
   @override
   bool operator ==(Object other) =>
