@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../backend/schema/structs/service_item_struct.dart';
+import '../../flutter_flow/app_metrics.dart';
 import '../../flutter_flow/flutter_flow_theme.dart';
 
 /// A tappable catalog card for a single [ServiceItem].
@@ -20,21 +21,46 @@ class ServiceCardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = FlutterFlowTheme.of(context);
-    return Material(
-      color: theme.secondaryBackground,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(service.icon, color: theme.primary),
-              const SizedBox(height: 12),
-              Text(service.name, style: theme.titleMedium),
-              const SizedBox(height: 4),
-              Text(service.formattedPrice, style: theme.labelMedium),
-            ],
+    final radius = BorderRadius.circular(AppMetrics.radiusCard);
+
+    return Container(
+      decoration: BoxDecoration(
+        color: theme.secondaryBackground,
+        borderRadius: radius,
+        border: Border.all(color: theme.alternate),
+        boxShadow: AppMetrics.softShadow(Colors.black),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: radius,
+          child: Padding(
+            padding: const EdgeInsets.all(AppMetrics.space16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Icon in a muted per-service tinted chip.
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: theme.serviceTint(service.name),
+                    borderRadius: BorderRadius.circular(AppMetrics.radiusTile),
+                  ),
+                  child: Icon(service.icon, color: theme.primary, size: 24),
+                ),
+                const SizedBox(height: AppMetrics.space16),
+                Text(service.name, style: theme.titleMedium),
+                const SizedBox(height: AppMetrics.space4),
+                // Price sits in a consistent slot so cards align when scanned.
+                Text(
+                  service.formattedPrice,
+                  style: theme.labelMedium.copyWith(color: theme.secondaryText),
+                ),
+              ],
+            ),
           ),
         ),
       ),
