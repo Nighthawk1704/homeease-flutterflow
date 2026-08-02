@@ -67,7 +67,10 @@ class _ServiceCatalogPageWidgetState extends State<ServiceCatalogPageWidget> {
               children: [
                 _buildHeader(theme),
                 const SizedBox(height: AppMetrics.space24),
-                _buildGrid(services),
+                if (services.isEmpty)
+                  _buildEmptyState(theme)
+                else
+                  _buildGrid(services),
               ],
             ),
           ),
@@ -94,6 +97,22 @@ class _ServiceCatalogPageWidgetState extends State<ServiceCatalogPageWidget> {
           onTap: () => _openBooking(service),
         );
       },
+    );
+  }
+
+  Widget _buildEmptyState(FlutterFlowTheme theme) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppMetrics.space24),
+      child: Column(
+        children: [
+          Icon(Icons.home_repair_service_outlined,
+              size: 40, color: theme.secondaryText),
+          const SizedBox(height: AppMetrics.space12),
+          Text('No services available right now.', style: theme.titleMedium),
+          const SizedBox(height: AppMetrics.space4),
+          Text('Please check back a little later.', style: theme.bodyMedium),
+        ],
+      ),
     );
   }
 
