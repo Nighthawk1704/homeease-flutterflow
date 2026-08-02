@@ -88,7 +88,8 @@ class _ServiceCatalogPageWidgetState extends State<ServiceCatalogPageWidget> {
         crossAxisCount: serviceGridColumns(context),
         crossAxisSpacing: AppMetrics.gridGutter,
         mainAxisSpacing: AppMetrics.gridGutter,
-        childAspectRatio: 1.15, // fixed, so cards never letterbox
+        // Fixed height so cards stay uniform and never depend on column width.
+        mainAxisExtent: 168,
       ),
       itemBuilder: (context, index) {
         final service = services[index];

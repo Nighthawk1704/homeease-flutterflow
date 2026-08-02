@@ -51,12 +51,19 @@ class ServiceCardWidget extends StatelessWidget {
                   ),
                   child: Icon(service.icon, color: theme.primary, size: 24),
                 ),
-                const SizedBox(height: AppMetrics.space16),
-                Text(service.name, style: theme.titleMedium),
+                const Spacer(),
+                Text(
+                  service.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.titleMedium,
+                ),
                 const SizedBox(height: AppMetrics.space4),
                 // Price sits in a consistent slot so cards align when scanned.
                 Text(
                   service.formattedPrice,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: theme.labelMedium.copyWith(color: theme.secondaryText),
                 ),
               ],
