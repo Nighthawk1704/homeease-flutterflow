@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
+import '../../app_state.dart';
+import '../../backend/schema/structs/service_item_struct.dart';
+import '../../components/service_card/service_card_widget.dart';
 import '../../flutter_flow/app_metrics.dart';
 import '../../flutter_flow/flutter_flow_model.dart';
 import '../../flutter_flow/flutter_flow_theme.dart';
@@ -32,9 +37,24 @@ class _ServiceCatalogPageWidgetState extends State<ServiceCatalogPageWidget> {
     super.dispose();
   }
 
+  /// Opens the booking page for [service], passing its name and price on so the
+  /// next page can show them contextually.
+  void _openBooking(ServiceItem service) {
+    context.pushNamed(
+      'BookingPage',
+      queryParameters: {
+        'serviceName': service.name,
+        'servicePrice': service.price.toString(),
+        'priceUnit': service.unit.name,
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = FlutterFlowTheme.of(context);
+    final services = context.watch<FFAppState>().services;
+
     return Scaffold(
       backgroundColor: theme.primaryBackground,
       body: SafeArea(
@@ -47,11 +67,33 @@ class _ServiceCatalogPageWidgetState extends State<ServiceCatalogPageWidget> {
               children: [
                 _buildHeader(theme),
                 const SizedBox(height: AppMetrics.space24),
+                _buildGrid(services),
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildGrid(List<ServiceItem> services) {
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: services.length,
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: serviceGridColumns(context),
+        crossAxisSpacing: AppMetrics.gridGutter,
+        mainAxisSpacing: AppMetrics.gridGutter,
+        childAspectRatio: 1.15, // fixed, so cards never letterbox
+      ),
+      itemBuilder: (context, index) {
+        final service = services[index];
+        return ServiceCardWidget(
+          service: service,
+          onTap: () => _openBooking(service),
+        );
+      },
     );
   }
 
