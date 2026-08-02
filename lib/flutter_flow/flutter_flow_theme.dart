@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 /// Design tokens for HomeEase, exposed the FlutterFlow way via
 /// `FlutterFlowTheme.of(context)`.
@@ -71,21 +72,39 @@ class _HomeEaseTheme extends FlutterFlowTheme {
     }
   }
 
-  // Placeholder styles until the Plus Jakarta Sans scale lands in the next
-  // commit. Kept as plain Material styles so the app still compiles.
+  // A five-step Plus Jakarta Sans scale. Five sizes, fixed weights — no
+  // per-widget improvisation.
   @override
-  TextStyle get displaySmall =>
-      const TextStyle(fontSize: 28, fontWeight: FontWeight.w600);
+  TextStyle get displaySmall => GoogleFonts.plusJakartaSans(
+        fontSize: 28,
+        fontWeight: FontWeight.w600,
+        color: primaryText,
+        height: 1.2,
+      );
   @override
-  TextStyle get headlineMedium =>
-      const TextStyle(fontSize: 22, fontWeight: FontWeight.w600);
+  TextStyle get headlineMedium => GoogleFonts.plusJakartaSans(
+        fontSize: 22,
+        fontWeight: FontWeight.w600,
+        color: primaryText,
+      );
   @override
-  TextStyle get titleMedium =>
-      const TextStyle(fontSize: 16, fontWeight: FontWeight.w600);
+  TextStyle get titleMedium => GoogleFonts.plusJakartaSans(
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        color: primaryText,
+      );
   @override
-  TextStyle get bodyMedium =>
-      const TextStyle(fontSize: 14, fontWeight: FontWeight.w400);
+  TextStyle get bodyMedium => GoogleFonts.plusJakartaSans(
+        fontSize: 14,
+        fontWeight: FontWeight.w400,
+        color: secondaryText,
+        height: 1.4,
+      );
   @override
-  TextStyle get labelMedium =>
-      const TextStyle(fontSize: 12, fontWeight: FontWeight.w500);
+  TextStyle get labelMedium => GoogleFonts.plusJakartaSans(
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+        color: secondaryText,
+        letterSpacing: 0.2,
+      );
 }
