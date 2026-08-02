@@ -10,6 +10,62 @@ expressions and web publishing are all included).
 
 ---
 
+## ⏱️ Resume from here (current state of the live project)
+
+The following are **already done** in the FlutterFlow project (`home-ease-3hjahz`):
+
+- ✅ **`ServiceItem` data type** with three **String** fields: `name`, `price`, `unit`.
+  (Note: `price` is stored as the full string e.g. `INR 100`, and `unit` as
+  `service` or `hour` — so the card label is just `{price} / {unit}` and the
+  booking total is just `{price}`. No number formatting needed.)
+- ✅ **App State `services`** — type `List<ServiceItem>`, seeded with the four
+  services:
+
+  | name | price | unit |
+  |---|---|---|
+  | Cleaning | INR 100 | service |
+  | Plumbing | INR 250 | service |
+  | Electrical | INR 300 | service |
+  | Babysitting | INR 100 | hour |
+
+- ✅ **HomePage** scaffolded: a Column containing `Text` "Welcome to HomeEase! 👋",
+  `Text` "What help do you need today?", and a **ListView → Container → Column →
+  two Text widgets** (the card template; both Texts still say "Hello World").
+
+**What's left (in order):**
+
+1. **Make the cards dynamic.** Select the **Container** inside the ListView →
+   right-click (or use the properties panel) → **Generate Dynamic Children** →
+   set *Variable* = App State → `services`, name the item e.g. `serviceItem`.
+   Docs: https://docs.flutterflow.io/resources/ui/pages/page-lifecycle/ and the
+   ListView "Generate Dynamic Children" section of the FlutterFlow docs.
+2. **Bind the card text.** Select the first `Text` → Set from Variable →
+   `serviceItem.name`. Select the second `Text` → Set from Variable →
+   `serviceItem.price`, and use "Combine Text" to append ` / ` + `serviceItem.unit`
+   (so it reads `INR 100 / service`).
+3. **Navigate on tap with parameters.** Select the **Container** → Actions tab →
+   On Tap → **Navigate To** → `BookingPage` (create it in the next step) →
+   pass parameters `serviceName = serviceItem.name` and
+   `servicePrice = serviceItem.price`.
+4. **Create `BookingPage`** with two **page parameters** `serviceName` (String)
+   and `servicePrice` (String).
+5. **Booking UI:** a primary-coloured Container (banner) with two Texts bound to
+   `serviceName` and `servicePrice`; a Text "Select a Time Slot (Today)"; then
+   the seven slots. Easiest for the slots: a Column with seven **Buttons**
+   labelled `10:00 AM - 11:00 AM` … `4:00 PM - 5:00 PM` (statically — the brief
+   allows a "statically generated" list).
+6. **Confirmation action:** on each slot Button → On Tap → **Alert Dialog** with
+   the message
+   `Your booking for {serviceName} at {this slot label} is successful! Total
+   amount to pay: {servicePrice}.` and an OK/Back-to-Home button. (An Alert
+   Dialog is the quickest of the "Alert Dialog or Bottom Sheet" options.)
+7. **Publish:** Settings → Publishing → publish to the free subdomain; share the
+   URL.
+
+The sections below are the full reference if you want more detail on any step.
+
+---
+
 ## 1. Create the project
 
 New Project → Blank → name it **HomeEase**.
