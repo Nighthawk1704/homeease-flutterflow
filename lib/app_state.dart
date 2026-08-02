@@ -9,11 +9,6 @@ import 'backend/schema/structs/service_item_struct.dart';
 /// data, adding or repricing a service is a one-line change here — no page or
 /// layout edits.
 class FFAppState extends ChangeNotifier {
-  FFAppState._internal();
-
-  static final FFAppState _instance = FFAppState._internal();
-  factory FFAppState() => _instance;
-
   final List<ServiceItem> _services = const [
     ServiceItem(
       name: 'Cleaning',
