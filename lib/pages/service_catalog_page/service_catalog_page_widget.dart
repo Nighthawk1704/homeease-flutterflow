@@ -105,8 +105,11 @@ class _ServiceCatalogPageWidgetState extends State<ServiceCatalogPageWidget> {
       padding: const EdgeInsets.symmetric(vertical: AppMetrics.space24),
       child: Column(
         children: [
-          Icon(Icons.home_repair_service_outlined,
-              size: 40, color: theme.secondaryText),
+          Icon(
+            Icons.home_repair_service_outlined,
+            size: 40,
+            color: theme.secondaryText,
+          ),
           const SizedBox(height: AppMetrics.space12),
           Text('No services available right now.', style: theme.titleMedium),
           const SizedBox(height: AppMetrics.space4),

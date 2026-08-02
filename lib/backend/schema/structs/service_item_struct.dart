@@ -44,11 +44,19 @@ class ServiceItem {
     decimalDigits: 0,
   );
 
+  /// Formats a bare amount, e.g. `INR 100`. Static so pages that only carry a
+  /// price and unit (not a full item) can format identically.
+  static String formatAmount(int price) => _inr.format(price).trim();
+
+  /// Formats a full price label, e.g. `INR 100 / service`.
+  static String formatPrice(int price, PriceUnit unit) =>
+      '${formatAmount(price)} / ${unit.label}';
+
   /// Just the amount, e.g. `INR 100`.
-  String get priceAmount => _inr.format(price).trim();
+  String get priceAmount => formatAmount(price);
 
   /// The full catalog label, e.g. `INR 100 / service`.
-  String get formattedPrice => '$priceAmount / ${unit.label}';
+  String get formattedPrice => formatPrice(price, unit);
 
   @override
   bool operator ==(Object other) =>
