@@ -59,7 +59,7 @@ lib/
 
 The `*_widget.dart` / `*_model.dart` pairing and `createModel(context, …)`
 mirror FlutterFlow's own exported structure, so this code maps one-to-one onto
-the visual editor — see [`FLUTTERFLOW_BUILD_GUIDE.md`](FLUTTERFLOW_BUILD_GUIDE.md).
+the visual editor.
 
 ## 5. How each requirement is met
 

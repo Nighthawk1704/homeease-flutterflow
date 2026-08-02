@@ -5,8 +5,7 @@ Built as a FlutterFlow candidate assignment — the code here mirrors FlutterFlo
 exported-code conventions so it maps one-to-one onto the visual editor.
 
 **Live demo:** https://nighthawk1704.github.io/homeease-flutterflow/ · **Approach:**
-[docs/APPROACH.md](docs/APPROACH.md) · **FlutterFlow steps:**
-[docs/FLUTTERFLOW_BUILD_GUIDE.md](docs/FLUTTERFLOW_BUILD_GUIDE.md)
+[docs/APPROACH.md](docs/APPROACH.md)
 
 ![Service catalog](docs/screenshots/catalog.png)
 
@@ -32,9 +31,7 @@ structure behind them. A few deliberate choices:
 - **The card, the slot tile and the confirmation sheet are reusable components**,
   keeping the page files shallow and readable.
 
-See [`docs/APPROACH.md`](docs/APPROACH.md) for the full write-up and
-[`docs/FLUTTERFLOW_BUILD_GUIDE.md`](docs/FLUTTERFLOW_BUILD_GUIDE.md) for how to
-reproduce the same app inside the FlutterFlow editor.
+See [`docs/APPROACH.md`](docs/APPROACH.md) for the full write-up.
 
 ## Run it
 
