@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../flutter_flow/app_metrics.dart';
 import '../../flutter_flow/flutter_flow_model.dart';
+import '../../flutter_flow/flutter_flow_theme.dart';
+import '../../flutter_flow/flutter_flow_util.dart';
 import 'service_catalog_page_model.dart';
 
 /// The service dashboard — the app's landing page.
@@ -31,10 +34,36 @@ class _ServiceCatalogPageWidgetState extends State<ServiceCatalogPageWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    final theme = FlutterFlowTheme.of(context);
+    return Scaffold(
+      backgroundColor: theme.primaryBackground,
       body: SafeArea(
-        child: Center(child: Text('Service Catalog')),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: kMaxContentWidth),
+            child: ListView(
+              controller: _model.gridController,
+              padding: AppMetrics.pagePadding,
+              children: [
+                _buildHeader(theme),
+                const SizedBox(height: AppMetrics.space24),
+              ],
+            ),
+          ),
+        ),
       ),
+    );
+  }
+
+  Widget _buildHeader(FlutterFlowTheme theme) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // The single emoji the whole app uses, as the brief asks.
+        Text('Welcome to HomeEase! 👋', style: theme.displaySmall),
+        const SizedBox(height: AppMetrics.space8),
+        Text('What help do you need today?', style: theme.bodyMedium),
+      ],
     );
   }
 }
