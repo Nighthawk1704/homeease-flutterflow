@@ -4,6 +4,12 @@ A functional, multi-page prototype for **HomeEase**, an on-demand home-services 
 Built as a FlutterFlow candidate assignment — the code here mirrors FlutterFlow's
 exported-code conventions so it maps one-to-one onto the visual editor.
 
+**Live demo:** https://nighthawk1704.github.io/homeease-flutterflow/ · **Approach:**
+[docs/APPROACH.md](docs/APPROACH.md) · **FlutterFlow steps:**
+[docs/FLUTTERFLOW_BUILD_GUIDE.md](docs/FLUTTERFLOW_BUILD_GUIDE.md)
+
+![Service catalog](docs/screenshots/catalog.png)
+
 ## What it does
 
 1. **Service Catalog** — browse four services (Cleaning, Plumbing, Electrical,
