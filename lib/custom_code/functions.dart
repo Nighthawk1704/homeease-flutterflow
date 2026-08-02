@@ -1,4 +1,4 @@
-/// Custom code functions, matching FlutterFlow's `custom_code/functions.dart`.
+// Custom code functions, matching FlutterFlow's `custom_code/functions.dart`.
 
 /// Formats a 24-hour hour as a 12-hour label on the hour, e.g. 13 -> "1:00 PM".
 String _formatHour(int hour24) {
